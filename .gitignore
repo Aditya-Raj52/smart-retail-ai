@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+app/models/*.pkl
+app/models/*.pkl.yml
+data/app.db
+data/products/
+data/faces/
+.ipynb_checkpoints/
+*.egg-info/
+.DS_Store
