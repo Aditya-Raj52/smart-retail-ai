@@ -8,9 +8,12 @@ from app.services.pipeline import pipeline
 
 router = APIRouter(tags=["Computer Vision"])
 
+recognize_face_file = File(..., description="Image containing a customer's face")
+classify_product_file = File(..., description="Product image to classify")
+
 
 @router.post("/recognize-face", response_model=FaceRecognitionResponse, dependencies=[Depends(require_api_key)])
-async def recognize_face(file: UploadFile = File(..., description="Image containing a customer's face")):
+async def recognize_face(file: UploadFile = recognize_face_file):
     contents = await file.read()
     try:
         img = decode_image_bytes(contents)
@@ -29,7 +32,7 @@ async def recognize_face(file: UploadFile = File(..., description="Image contain
 
 
 @router.post("/classify-product", response_model=ProductClassificationResponse, dependencies=[Depends(require_api_key)])
-async def classify_product(file: UploadFile = File(..., description="Product image to classify")):
+async def classify_product(file: UploadFile = classify_product_file):
     contents = await file.read()
     try:
         img = decode_image_bytes(contents)

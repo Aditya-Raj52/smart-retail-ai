@@ -1,4 +1,3 @@
-import io
 import os
 import sys
 
@@ -10,8 +9,9 @@ from fastapi.testclient import TestClient
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from app.main import app  # noqa: E402
-from app.core.auth import API_KEY  # noqa: E402
+from app.core.auth import API_KEY
+from app.main import app
+
 
 @pytest.fixture(scope="module")
 def client():

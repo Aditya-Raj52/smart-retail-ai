@@ -7,7 +7,6 @@ import os
 import sqlite3
 import time
 from contextlib import contextmanager
-from typing import Optional
 
 DB_PATH = os.environ.get("APP_DB_PATH", os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "data", "app.db"
@@ -59,7 +58,7 @@ def get_conn():
         conn.close()
 
 
-def log_visit(customer_id: Optional[str], recognized: bool, confidence: float):
+def log_visit(customer_id: str | None, recognized: bool, confidence: float):
     with get_conn() as conn:
         conn.execute(
             "INSERT INTO customer_visits (customer_id, recognized, confidence, timestamp) VALUES (?, ?, ?, ?)",
@@ -77,7 +76,7 @@ def log_review(text: str, sentiment: str, confidence: float):
         conn.commit()
 
 
-def log_chat(customer_id: Optional[str], message: str, matched_intent: str, confidence: float, method: str):
+def log_chat(customer_id: str | None, message: str, matched_intent: str, confidence: float, method: str):
     with get_conn() as conn:
         conn.execute(
             "INSERT INTO chat_logs (customer_id, message, matched_intent, confidence, method, timestamp) "

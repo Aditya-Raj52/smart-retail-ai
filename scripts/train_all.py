@@ -13,17 +13,19 @@ import os
 import sys
 
 import cv2
-import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from scripts.generate_synthetic_data import (  # noqa: E402
-    build_face_images, build_product_images, build_reviews_csv, DEMO_CUSTOMERS,
+from app.services.chatbot_service import ChatbotEngine
+from app.services.cv_service import FaceRecognizer, ProductClassifier
+from app.services.nlp_service import SentimentAnalyzer
+from scripts.generate_synthetic_data import (
+    DEMO_CUSTOMERS,
+    build_face_images,
+    build_product_images,
+    build_reviews_csv,
 )
-from app.services.cv_service import FaceRecognizer, ProductClassifier, to_grayscale  # noqa: E402
-from app.services.nlp_service import SentimentAnalyzer  # noqa: E402
-from app.services.chatbot_service import ChatbotEngine  # noqa: E402
 
 DATA_DIR = os.path.join(ROOT, "data")
 MODELS_DIR = os.path.join(ROOT, "app", "models")
@@ -55,7 +57,7 @@ def main():
             if img is not None:
                 pairs.append((img, cls))
     print(f"Loaded {len(pairs)} product training images across "
-          f"{len(set(l for _, l in pairs))} classes")
+          f"{len({label for _, label in pairs})} classes")
 
     clf = ProductClassifier()
     clf.train(pairs)

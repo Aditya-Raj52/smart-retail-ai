@@ -7,7 +7,6 @@ A3. FaceRecognizer: Haar cascade detection + LBPH recognition/encoding,
     used for "returning customer" loyalty detection.
 """
 import os
-from typing import Optional
 
 import cv2
 import joblib
@@ -47,7 +46,7 @@ def canny_edges(img: np.ndarray, t1: int = 100, t2: int = 200) -> np.ndarray:
     return cv2.Canny(gray, t1, t2)
 
 
-def detect_faces(img: np.ndarray, cascade: Optional[cv2.CascadeClassifier] = None):
+def detect_faces(img: np.ndarray, cascade: cv2.CascadeClassifier | None = None):
     """Returns list of (x, y, w, h) bounding boxes."""
     if cascade is None:
         cascade = cv2.CascadeClassifier(HAAR_CASCADE_PATH)
@@ -188,7 +187,7 @@ class FaceRecognizer:
 
     def detect_and_recognize(self, img_bgr: np.ndarray):
         """
-        Returns (recognized: bool, customer_id: Optional[str], distance: float, message: str)
+        Returns (recognized: bool, customer_id: str | None, distance: float, message: str)
         """
         gray = to_grayscale(img_bgr)
         boxes = detect_faces(img_bgr, self.cascade)

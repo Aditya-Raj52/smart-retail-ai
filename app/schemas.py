@@ -1,11 +1,9 @@
-from typing import Optional
-
 from pydantic import BaseModel, Field
 
 
 class FaceRecognitionResponse(BaseModel):
     recognized: bool
-    customer_id: Optional[str] = None
+    customer_id: str | None = None
     confidence: float = Field(..., description="Lower LBPH distance = more confident match")
     message: str
 
@@ -28,7 +26,7 @@ class SentimentResponse(BaseModel):
 
 class ChatbotRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=1000)
-    customer_id: Optional[str] = None
+    customer_id: str | None = None
 
 
 class ChatbotResponse(BaseModel):

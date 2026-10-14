@@ -225,8 +225,9 @@ nb3_cells = [
        "CPU-runnable out of the box."),
 ]
 
-NOTEBOOKS_DIR = "notebooks"
 import os as _os
+
+NOTEBOOKS_DIR = "notebooks"
 _os.makedirs(NOTEBOOKS_DIR, exist_ok=True)
 
 make_notebook(nb1_cells, _os.path.join(NOTEBOOKS_DIR, "01_image_classifier_training.ipynb"))
